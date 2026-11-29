@@ -158,14 +158,15 @@ pub(crate) fn resolve_dep_from_graph(
 		}
 		let name_matches = match &renamed {
 			Some(_) => true,
-			None =>
-				candidate.targets.iter().any(|target| {
-					(target.is_lib() ||
-						target.is_proc_macro() ||
-						target.is_rlib() || target.is_dylib() ||
-						target.is_cdylib() || target.is_staticlib()) &&
-						target.name == node.name
-				}),
+			None => candidate.targets.iter().any(|target| {
+				(target.is_lib() ||
+					target.is_proc_macro() ||
+					target.is_rlib() ||
+					target.is_dylib() ||
+					target.is_cdylib() ||
+					target.is_staticlib()) &&
+					target.name == node.name
+			}),
 		};
 		name_matches.then_some(candidate)
 	});
